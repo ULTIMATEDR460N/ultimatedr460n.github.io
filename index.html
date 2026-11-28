@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Alle meine Apps auf einer Pinnwand – zum Anschauen, mit dem aktuellen Stand.">
+<meta name="generator" content="galaxy-pinnwand">
+<meta name="color-scheme" content="dark">
+<title>Galaxy Werkstatt – App-Pinnwand</title>
+<style>
+:root{--grund:#070814;--grund2:#0e1030;--karte:#151838;--karte2:#1b1f47;--rand:#2c3170;--text:#e9eaff;--leise:#a9acd6;--sehrleise:#7d81b3;--akzent:#9d8cff;--akzent2:#5fd4ff;
+--fertig:#4ade80;--arbeit:#7dd3fc;--probe:#fbbf24;--planung:#f0abfc;--idee:#cbd5e1;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--grund)}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+background:radial-gradient(1200px 600px at 80% -10%,#2a1d6b55,transparent 60%),radial-gradient(900px 500px at -10% 30%,#0b4a7a40,transparent 60%),var(--grund);
+padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.sterne{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75;
+background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 80px,#cfd3ff,transparent),radial-gradient(1.5px 1.5px at 260px 160px,#fff,transparent),radial-gradient(1px 1px at 330px 40px,#b9c7ff,transparent),radial-gradient(1px 1px at 400px 220px,#fff,transparent),radial-gradient(1.2px 1.2px at 60px 250px,#e2d9ff,transparent),radial-gradient(1px 1px at 190px 330px,#fff,transparent);
+background-size:440px 360px}
+.huelle{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:clamp(28px,6vw,64px) 48px}
+.kopf h1{margin:0;padding-bottom:.12em;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;font-weight:700;
+background:linear-gradient(92deg,#fff 0%,#cfc6ff 45%,var(--akzent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kopf p{margin:.6rem 0 0;color:var(--leise);font-size:clamp(1rem,2.2vw,1.15rem);max-width:62ch}
+.stand{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;padding:.35rem .8rem;border:1px solid var(--rand);border-radius:999px;background:#0f1236cc;color:var(--leise);font-size:.9rem}
+.stand::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--fertig);box-shadow:0 0 0 3px #4ade8033}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:2rem 0 1.5rem;padding:0;list-style:none}
+.zahlen li{background:#11143acc;border:1px solid var(--rand);border-radius:14px;padding:.8rem 1rem}
+.zahlen b{display:block;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.zahlen span{color:var(--leise);font-size:.88rem}
+.filter{display:flex;flex-direction:column;gap:.55rem;margin:0 0 1.5rem}
+.filterreihe{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font:inherit;font-size:.9rem;color:var(--leise);background:#10133a;border:1px solid var(--rand);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
+.chip:hover{color:var(--text);border-color:#4a50a8}
+.chip[aria-pressed="true"]{color:#0b0c22;background:var(--akzent);border-color:var(--akzent)}
+.chip:focus-visible{outline:2px solid var(--akzent2);outline-offset:2px}
+.bereich{margin-top:2.4rem}
+.bereich h2{display:flex;align-items:center;gap:.6rem;margin:0 0 1rem;font-size:1.35rem;font-weight:650}
+.anzahl{font-size:.8rem;font-weight:600;color:var(--leise);border:1px solid var(--rand);border-radius:999px;padding:.05rem .55rem}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 18px}
+.karte{position:relative;display:flex;flex-direction:column;gap:.7rem;padding:1.35rem 1.2rem 1.05rem;isolation:isolate}
+.karte::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--rand);border-radius:16px;
+background:linear-gradient(180deg,var(--karte2),var(--karte));box-shadow:0 10px 30px -18px #000,0 1px 0 #ffffff10 inset;transform:rotate(var(--kipp,0deg));transition:transform .18s ease,border-color .18s ease}
+.raster .karte:nth-child(3n+1){--kipp:-.6deg}.raster .karte:nth-child(3n+2){--kipp:.45deg}.raster .karte:nth-child(4n){--kipp:-.25deg}
+.karte:hover::before{transform:rotate(0);border-color:#4a50a8}
+.karte:target::before{border-color:var(--akzent2)}
+.nadel{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--nadel,var(--akzent)) 13% 60%,#00000066 61%);box-shadow:0 4px 6px -2px #000c}
+.karte[data-status="fertig"]{--nadel:var(--fertig)}.karte[data-status="in-arbeit"]{--nadel:var(--arbeit)}.karte[data-status="probe"]{--nadel:var(--probe)}.karte[data-status="planung"]{--nadel:var(--planung)}
+.karte header{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.karte h3{margin:0;font-size:1.15rem;line-height:1.25}
+.status{flex:none;font-size:.75rem;font-weight:650;letter-spacing:.02em;border-radius:999px;padding:.18rem .6rem;border:1px solid}
+.s-fertig{color:var(--fertig);border-color:#4ade8066;background:#4ade8014}
+.s-arbeit{color:var(--arbeit);border-color:#7dd3fc66;background:#7dd3fc14}
+.s-probe{color:var(--probe);border-color:#fbbf2466;background:#fbbf2414}
+.s-planung{color:var(--planung);border-color:#f0abfc66;background:#f0abfc14}
+.s-idee{color:var(--idee);border-color:#cbd5e166;background:#cbd5e114}
+.kurz{margin:0;color:#d6d8f5}
+.neu h4{margin:0 0 .3rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sehrleise);font-weight:650}
+.neu ul{margin:0;padding-left:1.1rem;color:var(--leise);font-size:.93rem}
+.neu li+li{margin-top:.15rem}
+.karte footer{margin-top:auto;padding-top:.7rem;border-top:1px dashed #2f3478}
+.meta{margin:0;display:flex;flex-wrap:wrap;gap:.15rem .9rem;color:var(--sehrleise);font-size:.82rem}
+.aktiv .zuletzt{color:var(--akzent2)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 0;padding:0;list-style:none}
+.tags li{font-size:.75rem;color:var(--leise);background:#0d1034;border:1px solid #262a63;border-radius:6px;padding:.08rem .45rem}
+.leer{color:var(--leise);margin-top:2rem}
+.fuss{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rand);color:var(--sehrleise);font-size:.85rem}
+.fuss p{margin:.2rem 0}
+@media (max-width:520px){.karte::before{transform:none}.raster{gap:26px}}
+@media (prefers-reduced-motion:reduce){.karte::before{transition:none}}
+</style>
+</head>
+<body>
+<div class="sterne" aria-hidden="true"></div>
+<main class="huelle">
+<header class="kopf">
+  <h1>Galaxy Werkstatt</h1>
+  <p>Alle meine Apps auf einer Pinnwand – zum Anschauen, mit dem aktuellen Stand.</p>
+  <p class="stand">Stand vom <time datetime="2026-11-28T22:47:16.886Z" id="standVom">28.11.2026, 23:47</time></p>
+</header>
+<ul class="zahlen"><li><b>22</b><span>Apps</span></li><li><b>14</b><span>Fertig</span></li><li><b>6</b><span>In Arbeit</span></li><li><b>5</b><span>In 30 Tagen bewegt</span></li></ul>
+<nav class="filter" aria-label="Filter">
+  <div class="filterreihe" role="group" aria-label="Bereich"><button type="button" class="chip" data-filter="alle" aria-pressed="true">Alle</button><button type="button" class="chip" data-filter="stream" aria-pressed="false">Stream &amp; Twitch</button><button type="button" class="chip" data-filter="musik" aria-pressed="false">Musik &amp; Licht</button><button type="button" class="chip" data-filter="vr" aria-pressed="false">VR &amp; Spiele</button><button type="button" class="chip" data-filter="werkzeuge" aria-pressed="false">Werkzeuge</button><button type="button" class="chip" data-filter="gross" aria-pressed="false">Große Projekte</button></div>
+  <div class="filterreihe" role="group" aria-label="Stand"><button type="button" class="chip" data-status-filter="alle" aria-pressed="true">Jeder Stand</button><button type="button" class="chip" data-status-filter="fertig" aria-pressed="false">Fertig</button><button type="button" class="chip" data-status-filter="probe" aria-pressed="false">In der Probe</button><button type="button" class="chip" data-status-filter="in-arbeit" aria-pressed="false">In Arbeit</button><button type="button" class="chip" data-status-filter="planung" aria-pressed="false">In Planung</button></div>
+</nav>
+<section class="bereich" data-bereich="stream" aria-labelledby="b-stream">
+  <h2 id="b-stream">Stream &amp; Twitch <span class="anzahl">3</span></h2>
+  <div class="raster">
+<article class="karte aktiv" id="galaxyrise" data-app="galaxyrise" data-bereich="stream" data-status="in-arbeit" data-letzte="2026-11-28T22:30:32.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyRise</h3><span class="status s-arbeit">In Arbeit</span></header>
+  <p class="kurz">Ein Stream-Spiel: Der Twitch-Chat baut gemeinsam eine Stadt auf – mit Wirtschaft, Firmen, Fahrschule und Spedition. Später geht es vom Fuhrpark bis in die Galaxie.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>3D-Stadt: Häuser wachsen mit jeder Ausbaustufe, Aktionen werden animiert</li><li>GalaxyRise Studio: Verwaltung mit Benachrichtigungen und Sicherungen</li><li>Als Nächstes: Firmenrollen – Spieler stellen sich gegenseitig ein</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-11-28T22:30:32.000Z">Zuletzt geändert am 28.11.2026</span><span>63 Änderungen in 30 Tagen</span></p><ul class="tags"><li>Twitch</li><li>3D</li><li>Spiel</li></ul></footer>
+</article>
+<article class="karte" id="twitchtokengenerator" data-app="twitchtokengenerator" data-bereich="stream" data-status="fertig" data-letzte="2026-09-07T21:06:16.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>TwitchTokenGenerator</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Erzeugt Twitch-Zugangsschlüssel für eigene Bots und Werkzeuge über den offiziellen Anmeldeweg – mit frei wählbaren Berechtigungen.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Über 80 Berechtigungen einzeln wählbar</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-07T21:06:16.000Z">Zuletzt geändert am 07.09.2026</span><span>Ruhig in den letzten 30 Tagen</span></p><ul class="tags"><li>Twitch</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="discord-plugin" data-app="discord-plugin" data-bereich="stream" data-status="fertig" data-letzte="2026-09-13T20:57:40.320Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>Discord-Plugin für modue</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Steuert Discord-Sprachkanäle direkt vom modue-Steuerpult aus: Kanäle wechseln, stummschalten, alles mit einem Druck.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Arbeitet über Tastenkürzel, läuft nur lokal und verbindet sich selbst neu</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-13T20:57:40.320Z">Zuletzt geändert am 13.09.2026</span><span>Version 3.5.0</span></p><ul class="tags"><li>Discord</li><li>Plugin</li></ul></footer>
+</article>
+  </div>
+</section>
+<section class="bereich" data-bereich="musik" aria-labelledby="b-musik">
+  <h2 id="b-musik">Musik &amp; Licht <span class="anzahl">4</span></h2>
+  <div class="raster">
+<article class="karte" id="galaxymix" data-app="galaxymix" data-bereich="musik" data-status="fertig" data-letzte="2026-10-02T16:32:57.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyMix</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">DJ-Mischprogramm mit Stem-Trennung, automatischem Mix, gesprochenen Ansagen und Musikwünschen aus dem Twitch-Chat.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Übergänge mit echter Überlappung</li><li>Einstellungs-Profile</li><li>Chat-Wünsche mit Sicherheits-Wächter</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-10-02T16:32:57.000Z">Zuletzt geändert am 02.10.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>DJ</li><li>Twitch</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxylights" data-app="galaxylights" data-bereich="musik" data-status="fertig" data-letzte="2026-09-26T14:10:42.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyLights</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Lichtsteuerung für DMX-Scheinwerfer über Art-Net und sACN, gekoppelt an GalaxyMix – das Licht folgt der Musik.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Gemeinsam mit GalaxyMix fertiggestellt</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-26T14:10:42.000Z">Zuletzt geändert am 26.09.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>DMX</li><li>Licht</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxystudio" data-app="galaxystudio" data-bereich="musik" data-status="in-arbeit" data-letzte="2026-09-27T02:43:34.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyStudio</h3><span class="status s-arbeit">In Arbeit</span></header>
+  <p class="kurz">Musikprogramm: Text rein, fertiger Song raus – mit eigener Klangerzeugung, Effekten und Export.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Samples live und im Export</li><li>Anschlagdynamik und Automation</li><li>Loop-Aufnahme</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-27T02:43:34.000Z">Zuletzt geändert am 27.09.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.2.0</span></p><ul class="tags"><li>Musik</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxyplayerhost" data-app="galaxyplayerhost" data-bereich="musik" data-status="fertig" data-letzte="2026-08-30T11:21:39.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyPlayerHost</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Musik-Host für den Stream: Zuschauer bestimmen den Musikstil im Browser mit.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-08-30T11:21:39.000Z">Zuletzt geändert am 30.08.2026</span><span>Ruhig in den letzten 30 Tagen</span></p><ul class="tags"><li>Musik</li><li>Stream</li></ul></footer>
+</article>
+  </div>
+</section>
+<section class="bereich" data-bereich="vr" aria-labelledby="b-vr">
+  <h2 id="b-vr">VR &amp; Spiele <span class="anzahl">3</span></h2>
+  <div class="raster">
+<article class="karte" id="galaxyvr" data-app="galaxyvr" data-bereich="vr" data-status="fertig" data-letzte="2026-10-05T22:48:34.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyVR</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Verwaltet die VR-Ausrüstung an einem Ort: SteamVR, Windows-Einstellungen, Bluetooth und Tracker – mit Diagnose aus den SteamVR-Protokollen.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Sechs Bereiche, darunter die Diagnose</li><li>Installation mit einem Klick</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-10-05T22:48:34.000Z">Zuletzt geändert am 06.10.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>VR</li><li>SteamVR</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte aktiv" id="galaxyforge" data-app="galaxyforge" data-bereich="vr" data-status="in-arbeit" data-letzte="2026-11-02T18:35:06.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyForge</h3><span class="status s-arbeit">In Arbeit</span></header>
+  <p class="kurz">Baut VRChat-Avatare: versteht einen Ordner voller Avatar-Teile, setzt alles passend zusammen, prüft Leistung und Größe und lädt hoch.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Kleidung folgt automatisch den Körperformen</li><li>Leistungsrang und Anteil jedes Teils schon vor dem Upload</li><li>Ein Konto für alle Projekte, Hilfe zu jedem Knopf</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-11-02T18:35:06.000Z">Zuletzt geändert am 02.11.2026</span><span>4 Änderungen in 30 Tagen</span></p><ul class="tags"><li>VRChat</li><li>Unity</li><li>Avatare</li></ul></footer>
+</article>
+<article class="karte" id="ets2-funkradio" data-app="ets2-funkradio" data-bereich="vr" data-status="fertig" data-letzte="2026-08-30T20:08:53.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>ETS2 FunkRadio</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Radio und echter Multiplayer-Sprechfunk für Euro Truck Simulator 2 – mit Spiel-Abgleich und sichtbaren Blinkern und Leuchten.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Eigener Funk-Server und Installer</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-08-30T20:08:53.000Z">Zuletzt geändert am 30.08.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 0.2.0</span></p><ul class="tags"><li>ETS2</li><li>Funk</li><li>Windows</li></ul></footer>
+</article>
+  </div>
+</section>
+<section class="bereich" data-bereich="werkzeuge" aria-labelledby="b-werkzeuge">
+  <h2 id="b-werkzeuge">Werkzeuge <span class="anzahl">9</span></h2>
+  <div class="raster">
+<article class="karte" id="galaxyguard" data-app="galaxyguard" data-bereich="werkzeuge" data-status="in-arbeit" data-letzte="2026-10-01T17:53:12.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyGuard</h3><span class="status s-arbeit">In Arbeit</span></header>
+  <p class="kurz">Lokales Sicherheitswerkzeug: prüft den PC, wacht live über verdächtige Vorgänge und zeigt alles übersichtlich in elf Bereichen.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Hunderte automatische Tests</li><li>Als Nächstes: Alarme, Netzsperre und neue Erkenner verdrahten</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-10-01T17:53:12.000Z">Zuletzt geändert am 01.10.2026</span><span>Ruhig in den letzten 30 Tagen</span></p><ul class="tags"><li>Sicherheit</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxysort" data-app="galaxysort" data-bereich="werkzeuge" data-status="in-arbeit" data-letzte="2026-10-01T18:16:49.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxySort</h3><span class="status s-arbeit">In Arbeit</span></header>
+  <p class="kurz">Räumt Ordner nach Inhalt auf und findet Doppel – auch ähnliche Bilder –, mit KI-Erkennung, die ganz lokal läuft.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Eigene Oberfläche</li><li>Als Nächstes: Installer</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-10-01T18:16:49.000Z">Zuletzt geändert am 01.10.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 0.3.0</span></p><ul class="tags"><li>Aufräumen</li><li>KI</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxydriverclean" data-app="galaxydriverclean" data-bereich="werkzeuge" data-status="probe" data-letzte="2026-09-19T19:15:43.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyDriverClean</h3><span class="status s-probe">In der Probe</span></header>
+  <p class="kurz">Entfernt alte Grafiktreiber sicher: erst Bestandsaufnahme und Sicherung, dann Entfernen und Nachkontrolle.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Fünf Schritte mit Sicherung vor jedem Eingriff</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-19T19:15:43.000Z">Zuletzt geändert am 19.09.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>Treiber</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="restlos" data-app="restlos" data-bereich="werkzeuge" data-status="fertig" data-letzte="2026-09-05T23:19:57.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>RESTLOS</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Deinstalliert Programme restlos – mit Absicherung: Registry-Sicherung, Quarantäne statt Löschen und Wiederherstellung.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-05T23:19:57.000Z">Zuletzt geändert am 06.09.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>Deinstaller</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="datenverkehr-ampel" data-app="datenverkehr-ampel" data-bereich="werkzeuge" data-status="fertig" data-letzte="2026-08-30T03:43:26.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>Datenverkehr-Ampel</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Zeigt den Netzwerkverkehr als Ampel mit Fahrzeugen – wohin die Daten fahren, mit Weltkarte und Live-Symbol.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-08-30T03:43:26.000Z">Zuletzt geändert am 30.08.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>Netzwerk</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxyconvert" data-app="galaxyconvert" data-bereich="werkzeuge" data-status="fertig" data-letzte="2026-08-30T03:43:26.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyConvert</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Medien-Konverter für Audio und Video, mit Anbindung an yt-dlp.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-08-30T03:43:26.000Z">Zuletzt geändert am 30.08.2026</span><span>Ruhig in den letzten 30 Tagen</span></p><ul class="tags"><li>Medien</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxyswitch" data-app="galaxyswitch" data-bereich="werkzeuge" data-status="fertig" data-letzte="2026-09-04T17:12:28.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxySwitch</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Schaltzentrale für Programme mit Hebel-Oberfläche.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-09-04T17:12:28.000Z">Zuletzt geändert am 04.09.2026</span><span>Ruhig in den letzten 30 Tagen</span></p><ul class="tags"><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxy-clock" data-app="galaxy-clock" data-bereich="werkzeuge" data-status="fertig" data-letzte="2026-08-30T03:43:26.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>Galaxy Clock</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Rahmenlose Desktop-Uhr mit Timer, immer im Vordergrund.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-08-30T03:43:26.000Z">Zuletzt geändert am 30.08.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>Uhr</li><li>Windows</li></ul></footer>
+</article>
+<article class="karte" id="galaxy-shutdown" data-app="galaxy-shutdown" data-bereich="werkzeuge" data-status="fertig" data-letzte="2026-08-30T03:43:26.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>Galaxy Shutdown</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Fährt den PC zeitgesteuert herunter.</p>
+  
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-08-30T03:43:26.000Z">Zuletzt geändert am 30.08.2026</span><span>Ruhig in den letzten 30 Tagen</span><span>Version 1.0.0</span></p><ul class="tags"><li>Windows</li></ul></footer>
+</article>
+  </div>
+</section>
+<section class="bereich" data-bereich="gross" aria-labelledby="b-gross">
+  <h2 id="b-gross">Große Projekte <span class="anzahl">3</span></h2>
+  <div class="raster">
+<article class="karte aktiv" id="galaxy-drive" data-app="galaxy-drive" data-bereich="gross" data-status="in-arbeit" data-letzte="2026-11-08T10:04:13.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>Galaxy Drive</h3><span class="status s-arbeit">In Arbeit</span></header>
+  <p class="kurz">Navigations-App für Android mit eigener Sprachbegleitung „Aaron“ – Karte zuerst, 2D, 3D und Satellit, Fuhrpark und Warnungen, ganz ohne bezahlte Kartendienste.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Fahrtbericht, Rückfahrt und gespeicherte Orte</li><li>Verkehrslage in Farben</li><li>Als Nächstes: Probefahrten</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-11-08T10:04:13.000Z">Zuletzt geändert am 08.11.2026</span><span>36 Änderungen in 30 Tagen</span><span>Version 0.1.0</span></p><ul class="tags"><li>Android</li><li>Navigation</li></ul></footer>
+</article>
+<article class="karte aktiv" id="nard-os" data-app="nard-os" data-bereich="gross" data-status="planung" data-letzte="2026-11-22T05:57:02.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>Nard.OS</h3><span class="status s-planung">In Planung</span></header>
+  <p class="kurz">Ein eigenes Betriebssystem von Grund auf: Furry-Design, Gaming-Tuning, Sicherheitskern, Handy-Fernsteuerung und lokale KI. Fremde Programme und Spiele laufen in eigenen Kapseln.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Spezifikation steht</li><li>Machbarkeitsprobe gebaut und ausgewertet</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-11-22T05:57:02.000Z">Zuletzt geändert am 22.11.2026</span><span>6 Änderungen in 30 Tagen</span></p><ul class="tags"><li>Betriebssystem</li><li>Eigener Kern</li></ul></footer>
+</article>
+<article class="karte aktiv" id="galaxyview" data-app="galaxyview" data-bereich="gross" data-status="fertig" data-letzte="2026-11-28T17:15:28.000Z">
+  <span class="nadel" aria-hidden="true"></span>
+  <header><h3>GalaxyView</h3><span class="status s-fertig">Fertig</span></header>
+  <p class="kurz">Persönliche Finanz-App für Handy und PC im Galaxie-Design. Die Geräte gleichen sich ohne eigenen Server ab, Ende-zu-Ende verschlüsselt – jedes Gerät ist seine eigene Zentrale.</p>
+  <div class="neu"><h4>Neuester Stand</h4><ul><li>Neuer, stärkerer Signaturschlüssel ohne Neuinstallation</li><li>Spar-Tipps ausblenden, Benachrichtigungen am PC</li><li>Acht Sprachen</li></ul></div>
+  <footer><p class="meta"><span class="zuletzt" data-zeit="2026-11-28T17:15:28.000Z">Zuletzt geändert am 28.11.2026</span><span>93 Änderungen in 30 Tagen</span><span>Version 2.0.3</span></p><ul class="tags"><li>Android</li><li>Windows</li><li>Finanzen</li></ul></footer>
+</article>
+  </div>
+</section>
+<p class="leer" id="leer" hidden>Für diese Auswahl gibt es gerade keine App.</p>
+<footer class="fuss">
+  <p>Nur zum Anschauen – hier gibt es keine Downloads. Der Stand wird automatisch aus der Werkstatt übernommen.</p>
+  
+</footer>
+</main>
+<script>
+(function(){
+  var bereich='alle', stand='alle';
+  function setze(gruppe, attr, wert){
+    document.querySelectorAll('['+attr+']').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr)===wert)); });
+  }
+  function anwenden(){
+    var sichtbar=0;
+    document.querySelectorAll('.bereich').forEach(function(sek){
+      var n=0;
+      sek.querySelectorAll('.karte').forEach(function(k){
+        var ok=(bereich==='alle'||k.dataset.bereich===bereich)&&(stand==='alle'||k.dataset.status===stand);
+        k.hidden=!ok; if(ok) n++;
+      });
+      sek.hidden=n===0; sichtbar+=n;
+    });
+    document.getElementById('leer').hidden=sichtbar>0;
+  }
+  document.querySelectorAll('[data-filter]').forEach(function(b){ b.addEventListener('click',function(){ bereich=b.dataset.filter; setze('b','data-filter',bereich); anwenden(); }); });
+  document.querySelectorAll('[data-status-filter]').forEach(function(b){ b.addEventListener('click',function(){ stand=b.dataset.statusFilter; setze('s','data-status-filter',stand); anwenden(); }); });
+  var jetzt=Date.now();
+  document.querySelectorAll('.zuletzt[data-zeit]').forEach(function(el){
+    var t=Date.parse(el.dataset.zeit); if(isNaN(t)) return;
+    var tage=Math.floor((jetzt-t)/864e5); var txt;
+    if(tage<=0) txt='heute'; else if(tage===1) txt='gestern'; else if(tage<30) txt='vor '+tage+' Tagen';
+    else if(tage<60) txt='vor einem Monat'; else if(tage<365) txt='vor '+Math.floor(tage/30)+' Monaten'; else txt=null;
+    if(txt){ el.title=el.textContent; el.textContent='Zuletzt geändert '+txt; }
+  });
+})();
+</script>
+</body>
+</html>
