@@ -1,5 +1,5 @@
 {
-  "standVom": "2026-12-05T17:00:01.750Z",
+  "standVom": "2026-12-06T17:00:02.249Z",
   "apps": [
     {
       "id": "galaxyrise",
@@ -173,8 +173,8 @@
       "id": "galaxyview",
       "name": "GalaxyView",
       "status": "fertig",
-      "letzte": "2026-12-05T13:33:37.000Z",
-      "anzahl30": 91,
+      "letzte": "2026-12-06T14:35:56.000Z",
+      "anzahl30": 93,
       "version": "2.0.3"
     }
   ]
