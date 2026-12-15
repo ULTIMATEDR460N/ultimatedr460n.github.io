@@ -1,12 +1,12 @@
 {
-  "standVom": "2026-12-14T17:00:01.728Z",
+  "standVom": "2026-12-15T17:58:34.639Z",
   "apps": [
     {
       "id": "galaxyrise",
       "name": "GalaxyRise",
       "status": "in-arbeit",
       "letzte": "2026-11-29T19:05:43.000Z",
-      "anzahl30": 73,
+      "anzahl30": 63,
       "version": null
     },
     {
@@ -182,7 +182,7 @@
       "name": "GalaxyView",
       "status": "fertig",
       "letzte": "2026-12-13T20:00:10.000Z",
-      "anzahl30": 94,
+      "anzahl30": 89,
       "version": "2.2.0-alpha"
     }
   ]
