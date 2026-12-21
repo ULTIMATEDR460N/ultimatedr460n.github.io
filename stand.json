@@ -1,12 +1,12 @@
 {
-  "standVom": "2026-12-20T17:00:01.765Z",
+  "standVom": "2026-12-21T17:00:01.423Z",
   "apps": [
     {
       "id": "galaxyrise",
       "name": "GalaxyRise",
       "status": "in-arbeit",
       "letzte": "2026-11-29T19:05:43.000Z",
-      "anzahl30": 63,
+      "anzahl30": 52,
       "version": null
     },
     {
@@ -69,8 +69,8 @@
       "id": "galaxy-bordcomputer",
       "name": "Galaxy Bordcomputer",
       "status": "in-arbeit",
-      "letzte": "2026-12-20T14:29:25.000Z",
-      "anzahl30": 37,
+      "letzte": "2026-12-20T19:34:50.000Z",
+      "anzahl30": 45,
       "version": "1.1.0"
     },
     {
@@ -182,7 +182,7 @@
       "name": "GalaxyView",
       "status": "fertig",
       "letzte": "2026-12-19T18:47:46.000Z",
-      "anzahl30": 57,
+      "anzahl30": 53,
       "version": "2.2.0-alpha"
     }
   ]
