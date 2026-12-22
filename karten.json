@@ -360,6 +360,17 @@
         "Windows",
         "Finanzen"
       ]
+    },
+    {
+      "id": "projekt-mxz2d0oh-sh7o",
+      "name": "Neues Projekt",
+      "bereich": "stream",
+      "status": "idee",
+      "kurz": "Dies ist ein Testprojekt",
+      "neu": [],
+      "tags": [
+        "Developing"
+      ]
     }
   ]
 }

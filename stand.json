@@ -1,5 +1,5 @@
 {
-  "standVom": "2026-12-22T18:25:26.179Z",
+  "standVom": "2026-12-22T18:59:48.681Z",
   "apps": [
     {
       "id": "galaxyrise",
@@ -184,6 +184,14 @@
       "letzte": "2026-12-19T18:47:46.000Z",
       "anzahl30": 46,
       "version": "2.2.0-alpha"
+    },
+    {
+      "id": "projekt-mxz2d0oh-sh7o",
+      "name": "Neues Projekt",
+      "status": "idee",
+      "letzte": null,
+      "anzahl30": null,
+      "version": null
     }
   ]
 }
