@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de" data-theme="galaxie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04050e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pinnwand-Verwaltung</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="symbol-192.png">
+<link rel="apple-touch-icon" href="symbol-192.png">
+<link rel="stylesheet" href="css/galaxy.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body class="gx-space">
+<header class="gx-titlebar">
+  <div class="gx-ampel" id="ampel" data-light="red"><i></i><i></i><i></i></div>
+  <div class="gx-title"><b>Pinnwand</b><small>Verwaltung</small></div>
+  <div class="gx-clock"><span id="uhr">00:00:00</span></div>
+  <div class="gx-spacer"></div>
+  <div class="gx-status bad" id="status">● OFFLINE</div>
+</header>
+
+<p id="meldung" class="meldung" role="status" hidden></p>
+
+<main id="anmeldung" class="gx-card" hidden>
+  <h2>Mit GitHub verbinden</h2>
+  <p>Du brauchst einmal je Gerät einen Zugangsschlüssel:</p>
+  <ol>
+    <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Neuen Schlüssel bei GitHub anlegen</a> (Fine-grained)</li>
+    <li>Repository access: <b>Only select repositories</b> → <b>ultimatedr460n.github.io</b></li>
+    <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+    <li>Ablaufdatum wählen, erzeugen und hier einfügen</li>
+  </ol>
+  <label>Zugangsschlüssel <input class="gx-input" id="schluessel" type="password" autocomplete="off" spellcheck="false"></label>
+  <button class="gx-btn primary" id="verbinden" type="button">Verbinden</button>
+  <p class="gx-mut">Er bleibt nur in diesem Browser. Bei Verlust des Geräts den Schlüssel auf GitHub widerrufen.</p>
+</main>
+
+<main id="arbeit" hidden>
+  <section class="liste gx-card" aria-label="Projekte">
+    <div class="reihe"><input class="gx-input" id="suche" type="search" placeholder="Suchen …" aria-label="Projekte suchen"><button class="gx-btn" id="neu" type="button">+ Neu</button></div>
+    <ul id="projekte"></ul>
+  </section>
+  <section class="detail gx-card" id="detail" aria-label="Projekt bearbeiten" hidden>
+    <button class="gx-btn zurueck" id="zurueck" type="button">← Liste</button>
+    <label>Name <input class="gx-input" id="f-name" maxlength="80"></label>
+    <div class="paar">
+      <label>Status <select class="gx-input" id="f-status"></select></label>
+      <label>Bereich <select class="gx-input" id="f-bereich"></select></label>
+    </div>
+    <label>Kurztext <textarea class="gx-input" id="f-kurz" rows="4"></textarea></label>
+    <label>Neuester Stand (eine Zeile je Punkt) <textarea class="gx-input" id="f-neu" rows="6"></textarea></label>
+    <label>Tags (mit Komma getrennt) <input class="gx-input" id="f-tags"></label>
+    <button class="gx-btn danger" id="entfernen" type="button">Entfernen</button>
+  </section>
+</main>
+
+<footer id="leiste" hidden>
+  <span id="anzahl" class="gx-mut"></span>
+  <button class="gx-btn primary" id="veroeffentlichen" type="button">Veröffentlichen</button>
+  <button class="gx-btn" id="verwerfen" type="button">Verwerfen</button>
+  <button class="gx-btn" id="neuladen" type="button">Neu laden</button>
+  <select class="gx-input" id="design" aria-label="Design"></select>
+  <a href="../" target="_blank" rel="noopener">Seite ansehen</a>
+  <button class="gx-btn" id="abmelden" type="button">Abmelden</button>
+</footer>
+
+<dialog id="frage" class="gx-card">
+  <p id="fragetext"></p>
+  <div class="reihe"><button class="gx-btn primary" id="ja" type="button">Ja</button><button class="gx-btn" id="nein" type="button">Abbrechen</button></div>
+</dialog>
+</body>
+</html>

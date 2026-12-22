@@ -1,5 +1,5 @@
 {
-  "standVom": "2026-12-22T17:00:01.077Z",
+  "standVom": "2026-12-22T18:25:26.179Z",
   "apps": [
     {
       "id": "galaxyrise",
@@ -77,8 +77,8 @@
       "id": "galaxyforge",
       "name": "GalaxyForge",
       "status": "in-arbeit",
-      "letzte": "2026-12-13T00:25:20.000Z",
-      "anzahl30": 1,
+      "letzte": "2026-12-22T17:59:31.000Z",
+      "anzahl30": 2,
       "version": null
     },
     {

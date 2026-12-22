@@ -1,0 +1,41 @@
+[hidden]{display:none!important}
+.gx-titlebar .gx-status{align-self:flex-start;padding-top:12px}
+.meldung{max-width:1100px;margin:12px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:pre-line}
+.meldung.bad{border-color:var(--red);color:var(--red)}
+#anmeldung{max-width:520px;margin:24px auto;display:flex;flex-direction:column;gap:10px}
+#anmeldung li{margin:.3em 0}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;color:var(--fg2)}
+.gx-input{width:100%;min-width:0}
+textarea.gx-input{resize:vertical}
+#arbeit{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:14px;max-width:1100px;margin:14px auto;padding:0 14px 90px;align-items:start}
+.reihe{display:flex;gap:8px}
+.reihe .gx-btn{white-space:nowrap}
+#projekte{list-style:none;margin:10px 0 0;padding:0;max-height:calc(100vh - 250px);overflow:auto}
+#projekte button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:600 14px Manrope,sans-serif;color:var(--fg);background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer}
+#projekte button:hover{background:var(--hover)}
+#projekte button[aria-current="true"]{border-color:var(--vi);background:var(--chip)}
+#projekte i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mut)}
+#projekte i[data-status="fertig"]{background:#4ade80}#projekte i[data-status="in-arbeit"]{background:#7dd3fc}
+#projekte i[data-status="probe"]{background:#fbbf24}#projekte i[data-status="planung"]{background:#f0abfc}
+#projekte small{margin-left:auto;white-space:nowrap}
+.detail{display:flex;flex-direction:column;gap:12px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zurueck{display:none;align-self:flex-start}
+#entfernen{align-self:flex-start}
+#leiste{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--side);border-top:1px solid var(--line)}
+#leiste .gx-input{width:auto}
+dialog{color:var(--fg);max-width:min(440px,92vw);white-space:pre-line}
+dialog::backdrop{background:#000a}
+@media (max-width:720px){
+  .gx-titlebar{gap:8px;padding:0 8px}
+  .gx-title b{font-size:14px}
+  .gx-title small{display:none}
+  .gx-clock{position:static;transform:none;font-size:13px;padding:3px 8px}
+  .gx-titlebar .gx-status{font-size:11px}
+  .gx-titlebar .gx-status{align-self:center;padding:0}
+  #arbeit{grid-template-columns:1fr;padding-bottom:150px}
+  #arbeit.offen .liste{display:none}
+  #arbeit:not(.offen) .detail{display:none}
+  .zurueck{display:block}
+  #projekte{max-height:none}
+}

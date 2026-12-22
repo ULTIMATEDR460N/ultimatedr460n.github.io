@@ -1,0 +1,14 @@
+{
+  "name": "Pinnwand-Verwaltung",
+  "short_name": "Pinnwand",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060714",
+  "theme_color": "#04050e",
+  "icons": [
+    { "src": "symbol-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "symbol-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

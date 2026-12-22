@@ -1,0 +1,111 @@
+/* 🌌 Galaxy Design – galaxy.css
+   ERZEUGT von werkzeug/aus_galaxyhub.py – Farben nicht hier ändern, sondern in Galaxy Hub / GalaxyView.
+   Standard-Design: Galaxie. Anderes Design: <html data-theme="sunset"> (Liste: tokens/themes.json). */
+@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(../fonts/Unbounded-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../fonts/Manrope-Regular.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../fonts/Manrope-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700 800;font-display:swap;src:url(../fonts/Manrope-ExtraBold.woff2) format("woff2")}
+:root{--bg:#060714;--side:#04050e;--card:#11132b;--closed:#0c0d20;--line:#414255;--chip:#29264c;--hover:#26283e;--fg:#eef0ff;--fg2:#bcc0de;--mut:#8b90b5;--vi:#a78bfa;--tq:#c4b5fd;--on-vi:#111114;--ga:#8b5cf6;--gb:#3b82f6;--gc:#ec4899;--on-g:#ffffff;--neb1:#2e185e;--neb2:#0e1f4c;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#5a5e7e;--off-bg:#0d0e22;color-scheme:dark}
+[data-theme="galaxie"]{--bg:#060714;--side:#04050e;--card:#11132b;--closed:#0c0d20;--line:#414255;--chip:#29264c;--hover:#26283e;--fg:#eef0ff;--fg2:#bcc0de;--mut:#8b90b5;--vi:#a78bfa;--tq:#c4b5fd;--on-vi:#111114;--ga:#8b5cf6;--gb:#3b82f6;--gc:#ec4899;--on-g:#ffffff;--neb1:#2e185e;--neb2:#0e1f4c;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#5a5e7e;--off-bg:#0d0e22;color-scheme:dark}
+[data-theme="nordlicht"]{--bg:#03100f;--side:#020c0b;--card:#0b1e1d;--closed:#071716;--line:#3c4b4a;--chip:#113930;--hover:#213231;--fg:#e8fbf5;--fg2:#b3d6cd;--mut:#7fa59b;--vi:#34d399;--tq:#6ee7b7;--on-vi:#022c22;--ga:#10b981;--gb:#06b6d4;--gc:#818cf8;--on-g:#111114;--neb1:#074331;--neb2:#04383e;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#516f69;--off-bg:#081817;color-scheme:dark}
+[data-theme="polarnacht"]{--bg:#080716;--side:#060510;--card:#14122a;--closed:#0e0c20;--line:#434155;--chip:#2e294c;--hover:#29273d;--fg:#f1efff;--fg2:#c8c4e6;--mut:#9a95bf;--vi:#b4a1ff;--tq:#d0c4ff;--on-vi:#1a0b3d;--ga:#6d28d9;--gb:#047857;--gc:#2563eb;--on-g:#ffffff;--neb1:#32225e;--neb2:#0e3126;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#646183;--off-bg:#0f0e22;color-scheme:dark}
+[data-theme="amethyst"]{--bg:#090516;--side:#060410;--card:#160f29;--closed:#100a20;--line:#453f54;--chip:#322a4b;--hover:#2b253c;--fg:#f5f0ff;--fg2:#cdc2e6;--mut:#a196bf;--vi:#c4b5fd;--tq:#ddd6fe;--on-vi:#1e0b3a;--ga:#7e22ce;--gb:#0f766e;--gc:#2dd4bf;--on-g:#ffffff;--neb1:#321356;--neb2:#0c3039;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#696083;--off-bg:#110b21;color-scheme:dark}
+[data-theme="sunset"]{--bg:#120a1c;--side:#0d0714;--card:#1f1229;--closed:#180e22;--line:#4c4154;--chip:#422138;--hover:#33273c;--fg:#fdf0f6;--fg2:#e2c6d4;--mut:#b08da0;--vi:#fb7185;--tq:#fda4af;--on-vi:#111114;--ga:#ea580c;--gb:#db2777;--gc:#8b5cf6;--on-g:#ffffff;--neb1:#49231b;--neb2:#46193a;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#765c70;--off-bg:#1a0f24;color-scheme:dark}
+[data-theme="supernova"]{--bg:#0f0508;--side:#0b0406;--card:#210d13;--closed:#18090e;--line:#4d3d42;--chip:#44221a;--hover:#352328;--fg:#fff2ea;--fg2:#e3c3b6;--mut:#b08a7e;--vi:#fb923c;--tq:#fdba74;--on-vi:#111114;--ga:#f97316;--gb:#e11d48;--gc:#f59e0b;--on-g:#111114;--neb1:#55260c;--neb2:#480b19;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#775853;--off-bg:#1a0a0f;color-scheme:dark}
+[data-theme="ocean"]{--bg:#03111f;--side:#020c16;--card:#0a1d2e;--closed:#061726;--line:#3b4a58;--chip:#11354c;--hover:#203141;--fg:#eaf6ff;--fg2:#b4d0e3;--mut:#7f9db3;--vi:#38bdf8;--tq:#7dd3fc;--on-vi:#111114;--ga:#0284c7;--gb:#0d9488;--gc:#6366f1;--on-g:#ffffff;--neb1:#063754;--neb2:#06323a;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#506a7e;--off-bg:#071828;color-scheme:dark}
+[data-theme="smaragd"]{--bg:#04110c;--side:#030c09;--card:#0b2219;--closed:#081a12;--line:#3c4e47;--chip:#113d2c;--hover:#21362e;--fg:#ecfdf5;--fg2:#b5dccb;--mut:#84ad9b;--vi:#34d399;--tq:#6ee7b7;--on-vi:#022c22;--ga:#047857;--gb:#a16207;--gc:#10b981;--on-g:#ffffff;--neb1:#073d2a;--neb2:#292b0b;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#547567;--off-bg:#081b14;color-scheme:dark}
+[data-theme="sakura"]{--bg:#13070f;--side:#0e050b;--card:#241220;--closed:#1c0c18;--line:#50414d;--chip:#44283b;--hover:#382734;--fg:#fff0f7;--fg2:#e6c3d6;--mut:#b98ea6;--vi:#f9a8d4;--tq:#fbcfe8;--on-vi:#3b0820;--ga:#be185d;--gb:#7e22ce;--gc:#f472b6;--on-g:#ffffff;--neb1:#52253e;--neb2:#392243;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#7d5c70;--off-bg:#1d0e19;color-scheme:dark}
+[data-theme="vulkan"]{--bg:#0d0505;--side:#090404;--card:#1f0d0c;--closed:#160908;--line:#4c3d3d;--chip:#401c1b;--hover:#332322;--fg:#fff1ee;--fg2:#e2bdb6;--mut:#b38b84;--vi:#f87171;--tq:#fca5a5;--on-vi:#2a0505;--ga:#b91c1c;--gb:#c2410c;--gc:#f59e0b;--on-g:#ffffff;--neb1:#4c1717;--neb2:#3c1b08;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#785954;--off-bg:#180a09;color-scheme:dark}
+[data-theme="neon"]{--bg:#05040d;--side:#040309;--card:#110f22;--closed:#0b0a18;--line:#413f4e;--chip:#132a3f;--hover:#262536;--fg:#f0fdff;--fg2:#c1d6e6;--mut:#8fa3b8;--vi:#22d3ee;--tq:#67e8f9;--on-vi:#04222a;--ga:#0e7490;--gb:#a21caf;--gc:#84cc16;--on-g:#ffffff;--neb1:#0c3643;--neb2:#3b2046;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#5d687c;--off-bg:#0c0b1a;color-scheme:dark}
+[data-theme="graphit"]{--bg:#17181b;--side:#111113;--card:#222327;--closed:#1c1e21;--line:#4a4b4e;--chip:#34373e;--hover:#353639;--fg:#ececef;--fg2:#c2c3ca;--mut:#8f919b;--vi:#a8b6c8;--tq:#cbd5e1;--on-vi:#111114;--ga:#475569;--gb:#64748b;--gc:#94a3b8;--on-g:#ffffff;--neb1:#212328;--neb2:#1c1e22;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#63656d;--off-bg:#1e1f22;color-scheme:dark}
+[data-theme="mitternacht"]{--bg:#000000;--side:#000000;--card:#0b0d12;--closed:#060609;--line:#2d3340;--chip:#172232;--hover:#181c25;--fg:#f1f4f9;--fg2:#b6bdca;--mut:#858d9c;--vi:#60a5fa;--tq:#93c5fd;--on-vi:#111114;--ga:#2563eb;--gb:#3b82f6;--gc:#60a5fa;--on-g:#ffffff;--neb1:#060d19;--neb2:#000000;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#545a65;--off-bg:#07080b;color-scheme:dark}
+[data-theme="schwarz"]{--bg:#000000;--side:#000000;--card:#0a0a0a;--closed:#050505;--line:#333333;--chip:#222222;--hover:#1b1b1b;--fg:#ffffff;--fg2:#c8c8c8;--mut:#8c8c8c;--vi:#f5f5f5;--tq:#ffffff;--on-vi:#111114;--ga:#3a3a3a;--gb:#525252;--gc:#a3a3a3;--on-g:#ffffff;--neb1:#000000;--neb2:#000000;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#585858;--off-bg:#060606;color-scheme:dark}
+[data-theme="silberschwarz"]{--bg:#000000;--side:#000000;--card:#0a0a0a;--closed:#050505;--line:#333333;--chip:#222223;--hover:#1b1b1b;--fg:#ffffff;--fg2:#c8c8c8;--mut:#8c8c8c;--vi:#d1d5db;--tq:#f3f4f6;--on-vi:#111114;--ga:#9ca3af;--gb:#e5e7eb;--gc:#6b7280;--on-g:#111318;--neb1:#0a0b0b;--neb2:#000000;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#585858;--off-bg:#060606;color-scheme:dark}
+[data-theme="goldschwarz"]{--bg:#000000;--side:#000000;--card:#0b0a07;--closed:#060504;--line:#3d3626;--chip:#2a2414;--hover:#1c1912;--fg:#fffaf0;--fg2:#d9cfb8;--mut:#9c927c;--vi:#e8c766;--tq:#f5dd8f;--on-vi:#111114;--ga:#b8860b;--gb:#f1d27a;--gc:#8a6d1f;--on-g:#1a1203;--neb1:#0e0c06;--neb2:#000000;--red:#fb7185;--ok:#4ade80;--warn:#fbbf24;--off-fg:#625c4d;--off-bg:#070604;color-scheme:dark}
+[data-theme="clean"]{--bg:#f1f2f5;--side:#e6e7eb;--card:#ffffff;--closed:#f8f8fa;--line:#c9ced8;--chip:#e9effd;--hover:#e9ecf1;--fg:#111827;--fg2:#374151;--mut:#5f6774;--vi:#2563eb;--tq:#1d4ed8;--on-vi:#ffffff;--ga:#2563eb;--gb:#4f46e5;--gc:#0ea5e9;--on-g:#ffffff;--neb1:#e8ecf5;--neb2:#f1f2f5;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#9fa4ac;--off-bg:#f9fafb;color-scheme:light}
+[data-theme="mondlicht"]{--bg:#ebe8f5;--side:#e0ddeb;--card:#f8f7fc;--closed:#f2f0f8;--line:#cecadd;--chip:#eae2f8;--hover:#ebe6f6;--fg:#17132e;--fg2:#4a4568;--mut:#67628a;--vi:#6d28d9;--tq:#5b21b6;--on-vi:#ffffff;--ga:#7c3aed;--gb:#2563eb;--gc:#db2777;--on-g:#ffffff;--neb1:#d7ccf6;--neb2:#cfddf8;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#a19eb8;--off-bg:#f3f1f9;color-scheme:light}
+[data-theme="sunrise"]{--bg:#f4e3d4;--side:#ead9ca;--card:#fbf1e8;--closed:#f8eade;--line:#dcc4b4;--chip:#f5dfd2;--hover:#f2e0d5;--fg:#2b170c;--fg2:#5e3b26;--mut:#74503c;--vi:#b13a0b;--tq:#9a3412;--on-vi:#ffffff;--ga:#c2410c;--gb:#be185d;--gc:#f59e0b;--on-g:#ffffff;--neb1:#f6cca9;--neb2:#f5deae;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#aa9081;--off-bg:#f8ebe0;color-scheme:light}
+[data-theme="rose"]{--bg:#eedbe0;--side:#e4d1d6;--card:#f8eef1;--closed:#f3e4e8;--line:#d7bcc6;--chip:#f2d9e2;--hover:#f0dbe2;--fg:#2a1520;--fg2:#5c3a4a;--mut:#74505f;--vi:#a5134f;--tq:#9d174d;--on-vi:#ffffff;--ga:#be185d;--gb:#a21caf;--gc:#f59e0b;--on-g:#ffffff;--neb1:#efc4d7;--neb2:#efd8cd;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#a98f99;--off-bg:#f4e6ea;color-scheme:light}
+[data-theme="gletscher"]{--bg:#e6eef5;--side:#dbe3eb;--card:#f4f8fb;--closed:#edf3f8;--line:#c2c6cd;--chip:#dceaf2;--hover:#deebf3;--fg:#0f1b2a;--fg2:#2b3b50;--mut:#4f5f73;--vi:#0369a1;--tq:#075985;--on-vi:#ffffff;--ga:#0369a1;--gb:#6d28d9;--gc:#22d3ee;--on-g:#ffffff;--neb1:#bfe1f3;--neb2:#dcdef6;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#919ca9;--off-bg:#eef4f9;color-scheme:light}
+[data-theme="fruehling"]{--bg:#ece9f4;--side:#e1deea;--card:#f6f4fa;--closed:#f1eef7;--line:#c5c3cc;--chip:#e8e0f7;--hover:#eae2f7;--fg:#17142a;--fg2:#3a3553;--mut:#5b5675;--vi:#6d28d9;--tq:#5b21b6;--on-vi:#ffffff;--ga:#6d28d9;--gb:#047857;--gc:#2563eb;--on-g:#ffffff;--neb1:#dcd2f4;--neb2:#d0e4df;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#9995aa;--off-bg:#f2f0f8;color-scheme:light}
+[data-theme="minze"]{--bg:#e2f1ea;--side:#d7e6df;--card:#f3faf6;--closed:#eaf6f0;--line:#c0cac5;--chip:#dbede6;--hover:#ddeee8;--fg:#0d1f17;--fg2:#2a4237;--mut:#4b6458;--vi:#047857;--tq:#065f46;--on-vi:#ffffff;--ga:#047857;--gb:#0f766e;--gc:#84cc16;--on-g:#ffffff;--neb1:#c0e8d9;--neb2:#c9eae2;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#8ea097;--off-bg:#ecf6f1;color-scheme:light}
+[data-theme="silberweiss"]{--bg:#dadde3;--side:#d0d3da;--card:#eceff3;--closed:#e3e6eb;--line:#bfc3cb;--chip:#d8dde2;--hover:#dbdfe5;--fg:#111827;--fg2:#374151;--mut:#535c6a;--vi:#3f4b5c;--tq:#273140;--on-vi:#ffffff;--ga:#9ca3af;--gb:#e5e7eb;--gc:#64748b;--on-g:#111827;--neb1:#ccd1da;--neb2:#d6dbe2;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#9097a1;--off-bg:#e5e8ed;color-scheme:light}
+[data-theme="goldweiss"]{--bg:#f1e9d6;--side:#e7dfcc;--card:#faf5ea;--closed:#f6efe0;--line:#d1c6af;--chip:#efe6cf;--hover:#eee7d6;--fg:#22190a;--fg2:#574626;--mut:#6b5a3c;--vi:#7d5905;--tq:#6b4c04;--on-vi:#ffffff;--ga:#b8860b;--gb:#e8c766;--gc:#8a6d1f;--on-g:#1d1404;--neb1:#f0dfb1;--neb2:#f2e3bd;--red:#9f1239;--ok:#166534;--warn:#92400e;--off-fg:#a49882;--off-bg:#f6f0e2;color-scheme:light}
+/* ── Grundlagen ── */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{min-height:100vh}
+body{font:15px/1.45 Manrope,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.gx-head{font-family:Unbounded,Manrope,sans-serif;font-weight:600;letter-spacing:.2px;margin:0 0 .5em}
+h1{font-size:26px}h2{font-size:19px}h3{font-size:15px}
+small,.gx-mut{color:var(--mut)}
+a{color:var(--tq)}
+.gx-grad-text{background:linear-gradient(90deg,var(--ga),var(--gb),var(--gc));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+/* Weltraum-Hintergrund mit zwei Nebeln */
+.gx-space{background:radial-gradient(900px 520px at 12% -8%,var(--neb1),transparent 60%),
+  radial-gradient(800px 480px at 105% 110%,var(--neb2),transparent 60%),var(--bg)}
+
+/* ── Bausteine ── */
+.gx-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.gx-chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;font-size:13px}
+.gx-btn{font:600 14px Manrope,sans-serif;border-radius:10px;padding:9px 16px;cursor:pointer;
+  border:1px solid var(--line);background:var(--chip);color:var(--fg);transition:background .15s,transform .1s}
+.gx-btn:hover{background:var(--hover)}
+.gx-btn:active{transform:translateY(1px)}
+.gx-btn.primary{border:0;color:var(--on-g);background:linear-gradient(90deg,var(--ga),var(--gb))}
+.gx-btn.danger{border:0;color:#fff;background:var(--red)}
+.gx-btn:disabled{background:var(--off-bg);color:var(--off-fg);cursor:default}
+.gx-input{font:15px Manrope,sans-serif;color:var(--fg);background:var(--side);border:1px solid var(--line);
+  border-radius:10px;padding:9px 12px;outline:none}
+.gx-input:focus{border-color:var(--vi);box-shadow:0 0 0 3px color-mix(in srgb,var(--vi) 30%,transparent)}
+.gx-ok{color:var(--ok)}.gx-warn{color:var(--warn)}.gx-bad{color:var(--red)}
+
+/* ── Kopfleiste (wie Galaxy Hub / Twitchbot) ──
+   [Ampel] [Symbol] [Titel im Verlauf / Untertitel]   …   [Uhr in der Mitte]   …   [Spalte: – □ ✕ und DARUNTER der Status] */
+.gx-titlebar{position:relative;display:flex;align-items:center;gap:14px;height:66px;padding:0 10px 0 14px;
+  background:linear-gradient(180deg,var(--side),color-mix(in srgb,var(--side) 82%,var(--bg)));
+  user-select:none;-webkit-app-region:drag}
+.gx-titlebar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--ga),var(--gb),var(--gc),transparent)}
+.gx-titlebar button{-webkit-app-region:no-drag}
+/* Ampel: dunkles Gehäuse, drei Lampen, nur eine leuchtet */
+.gx-ampel{display:flex;flex-direction:column;gap:4px;padding:6px 5px;background:#080814;border:1px solid #23233E;
+  border-radius:10px}
+.gx-ampel i{width:12px;height:12px;border-radius:50%;opacity:.18;transition:opacity .3s,box-shadow .3s}
+.gx-ampel i:nth-child(1){background:#ff4444}.gx-ampel i:nth-child(2){background:#ffb020}
+.gx-ampel i:nth-child(3){background:#22e07a}
+.gx-ampel[data-light="red"] i:nth-child(1),.gx-ampel[data-light="yellow"] i:nth-child(2),
+.gx-ampel[data-light="redyellow"] i:nth-child(1),.gx-ampel[data-light="redyellow"] i:nth-child(2),
+.gx-ampel[data-light="green"] i:nth-child(3){opacity:1;box-shadow:0 0 10px currentColor}
+.gx-ampel[data-light="red"] i:nth-child(1){color:#ff4444}
+.gx-ampel[data-light="yellow"] i:nth-child(2),.gx-ampel[data-light="redyellow"] i:nth-child(2){color:#ffb020}
+.gx-ampel[data-light="redyellow"] i:nth-child(1){color:#ff4444}
+.gx-ampel[data-light="green"] i:nth-child(3){color:#22e07a}
+.gx-title{display:flex;flex-direction:column;min-width:0}
+/* Name und Uhr tragen denselben FESTEN Verlauf a → b → c (bewusst ohne Bewegung: ruhig und sauber) */
+.gx-title b,.gx-clock span{color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(90deg,var(--ga),var(--gb),var(--gc))}
+.gx-title b{font:600 21px Unbounded,sans-serif;white-space:nowrap}
+.gx-title small{font:600 12px Manrope,sans-serif;color:var(--mut);white-space:nowrap}
+/* Uhr: dunkler Kasten, Rand und Ziffern im Verlauf, feste Ziffernbreite (springt nicht) */
+.gx-clock{position:absolute;left:50%;transform:translateX(-50%);font:600 22px Unbounded,sans-serif;
+  font-variant-numeric:tabular-nums;padding:4px 14px;border-radius:10px;border:1.5px solid transparent;
+  background:linear-gradient(#0a0818,#0a0818) padding-box,linear-gradient(90deg,var(--ga),var(--gb),var(--gc)) border-box;
+  box-shadow:0 0 16px color-mix(in srgb,var(--gb) 28%,transparent)}
+.gx-clock.right{position:static;transform:none}
+.gx-spacer{flex:1}
+/* EIN Status in der Farbe der Ampel (● ONLINE / STARTET … / FEHLER / OFFLINE); Einzelheiten im title-Tooltip */
+.gx-status{font:600 13px Unbounded,Manrope,sans-serif;white-space:nowrap;text-align:right}
+.gx-status.ok{color:var(--ok)}.gx-status.warn{color:var(--warn)}.gx-status.bad{color:var(--red)}
+.gx-status.muted{color:var(--mut)}
+/* Fensterknöpfe wie im Twitchbot: grün – · orange □ · klares Rot ✕ (ohne Sterne/Glitzer) */
+.gx-winbtns{display:flex;gap:4px}
+/* rechts eine Spalte: Fensterknöpfe oben, der EINE Status direkt darunter, rechtsbündig (Wunsch 21.12.2026) */
+.gx-winbox{display:flex;flex-direction:column;align-items:flex-end;gap:3px;align-self:flex-start;padding-top:6px}
+.gx-winbtn{width:46px;height:30px;border:0;border-radius:6px;color:#fff;cursor:pointer;
+  font:600 16px Manrope,sans-serif;transition:filter .15s}
+.gx-winbtn:hover{filter:brightness(1.12)}
+.gx-winbtn:active{filter:brightness(.9)}
+.gx-winbtn.min{background:#16A34A}.gx-winbtn.max{background:#F97316}.gx-winbtn.close{background:#DC2626}

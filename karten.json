@@ -1,0 +1,365 @@
+{
+  "titel": "Galaxy Werkstatt",
+  "untertitel": "Alle meine Apps auf einer Pinnwand – zum Anschauen, mit dem aktuellen Stand.",
+  "bereiche": [
+    {
+      "id": "stream",
+      "name": "Stream & Twitch"
+    },
+    {
+      "id": "musik",
+      "name": "Musik & Licht"
+    },
+    {
+      "id": "vr",
+      "name": "VR & Spiele"
+    },
+    {
+      "id": "werkzeuge",
+      "name": "Werkzeuge"
+    },
+    {
+      "id": "gross",
+      "name": "Große Projekte"
+    }
+  ],
+  "apps": [
+    {
+      "id": "galaxyrise",
+      "name": "GalaxyRise",
+      "bereich": "stream",
+      "status": "in-arbeit",
+      "kurz": "Ein Stream-Spiel: Der Twitch-Chat baut gemeinsam eine Stadt auf – mit Wirtschaft, Firmen, Fahrschule und Spedition. Später geht es vom Fuhrpark bis in die Galaxie.",
+      "neu": [
+        "Firmen-Fuhrpark: Speditionen, Bergbau- und Agrarbetriebe teilen sich Fahrzeuge mit ihrer Belegschaft",
+        "Fuhrpark: acht eigene Fahrzeugmodelle, dazu Tankstellen und Werkstätten von Spielern",
+        "Firmen & Belegschaft: Spieler stellen sich gegenseitig ein und arbeiten schon ab Level 1",
+        "3D-Stadt: Häuser wachsen mit jeder Ausbaustufe, Aktionen werden animiert",
+        "GalaxyRise Studio: Verwaltung mit Benachrichtigungen und Sicherungen",
+        "Als Nächstes: ein Bahnhof in Stufen"
+      ],
+      "tags": [
+        "Twitch",
+        "3D",
+        "Spiel"
+      ]
+    },
+    {
+      "id": "twitchtokengenerator",
+      "name": "TwitchTokenGenerator",
+      "bereich": "stream",
+      "status": "fertig",
+      "kurz": "Erzeugt Twitch-Zugangsschlüssel für eigene Bots und Werkzeuge über den offiziellen Anmeldeweg – mit frei wählbaren Berechtigungen.",
+      "neu": [
+        "Über 80 Berechtigungen einzeln wählbar"
+      ],
+      "tags": [
+        "Twitch",
+        "Windows"
+      ]
+    },
+    {
+      "id": "discord-plugin",
+      "name": "Discord-Plugin für modue",
+      "bereich": "stream",
+      "status": "fertig",
+      "kurz": "Steuert Discord-Sprachkanäle direkt vom modue-Steuerpult aus: Kanäle wechseln, stummschalten, alles mit einem Druck.",
+      "neu": [
+        "Arbeitet über Tastenkürzel, läuft nur lokal und verbindet sich selbst neu"
+      ],
+      "tags": [
+        "Discord",
+        "Plugin"
+      ]
+    },
+    {
+      "id": "galaxymix",
+      "name": "GalaxyMix",
+      "bereich": "musik",
+      "status": "fertig",
+      "kurz": "DJ-Mischprogramm mit Stem-Trennung, automatischem Mix, gesprochenen Ansagen und Musikwünschen aus dem Twitch-Chat.",
+      "neu": [
+        "Übergänge mit echter Überlappung",
+        "Einstellungs-Profile",
+        "Chat-Wünsche mit Sicherheits-Wächter"
+      ],
+      "tags": [
+        "DJ",
+        "Twitch",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxylights",
+      "name": "GalaxyLights",
+      "bereich": "musik",
+      "status": "fertig",
+      "kurz": "Lichtsteuerung für DMX-Scheinwerfer über Art-Net und sACN, gekoppelt an GalaxyMix – das Licht folgt der Musik.",
+      "neu": [
+        "Gemeinsam mit GalaxyMix fertiggestellt"
+      ],
+      "tags": [
+        "DMX",
+        "Licht",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxystudio",
+      "name": "GalaxyStudio",
+      "bereich": "musik",
+      "status": "in-arbeit",
+      "kurz": "Musikprogramm: Text rein, fertiger Song raus – mit eigener Klangerzeugung, Effekten und Export.",
+      "neu": [
+        "Samples live und im Export",
+        "Anschlagdynamik und Automation",
+        "Loop-Aufnahme"
+      ],
+      "tags": [
+        "Musik",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxyplayerhost",
+      "name": "GalaxyPlayerHost",
+      "bereich": "musik",
+      "status": "fertig",
+      "kurz": "Musik-Host für den Stream: Zuschauer bestimmen den Musikstil im Browser mit.",
+      "neu": [],
+      "tags": [
+        "Musik",
+        "Stream"
+      ]
+    },
+    {
+      "id": "galaxyvr",
+      "name": "GalaxyVR",
+      "bereich": "vr",
+      "status": "fertig",
+      "kurz": "Verwaltet die VR-Ausrüstung an einem Ort: SteamVR, Windows-Einstellungen, Bluetooth und Tracker – mit Diagnose aus den SteamVR-Protokollen.",
+      "neu": [
+        "Sechs Bereiche, darunter die Diagnose",
+        "Installation mit einem Klick"
+      ],
+      "tags": [
+        "VR",
+        "SteamVR",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxy-bordcomputer",
+      "name": "Galaxy Bordcomputer",
+      "bereich": "vr",
+      "status": "in-arbeit",
+      "kurz": "Begleiter für Elite Dangerous und Star Citizen: erkennt das Spiel, wertet Bergbau, Black Boxes, Handel, Erkundung und Missionen aus – im Fenster, als Einblendung und auf dem Handy.",
+      "neu": [
+        "Version 2.4.0: erkennt, was du gerade tust – bei Kampf erscheint der Schadensbericht, bei Fracht die Mission",
+        "Radar jetzt auch für Star Citizen, dazu eine klare Spielwahl in der Kopfzeile",
+        "Zeigt, welche Mission du verfolgst – mit Fortschritt, Ziel und Frist – und jede deiner letzten Aktionen",
+        "Scan-Leser für den Bergbau, Handelswege, Erzpreise und Raffinerien"
+      ],
+      "tags": [
+        "Elite Dangerous",
+        "Star Citizen",
+        "Telemetrie"
+      ]
+    },
+    {
+      "id": "galaxyforge",
+      "name": "GalaxyForge",
+      "bereich": "vr",
+      "status": "in-arbeit",
+      "kurz": "Baut VRChat-Avatare: versteht einen Ordner voller Avatar-Teile, setzt alles passend zusammen, prüft Leistung und Größe und lädt hoch.",
+      "neu": [
+        "Kleidung folgt automatisch den Körperformen",
+        "Leistungsrang und Anteil jedes Teils schon vor dem Upload",
+        "Ein Konto für alle Projekte, Hilfe zu jedem Knopf"
+      ],
+      "tags": [
+        "VRChat",
+        "Unity",
+        "Avatare"
+      ]
+    },
+    {
+      "id": "ets2-funkradio",
+      "name": "ETS2 FunkRadio",
+      "bereich": "vr",
+      "status": "fertig",
+      "kurz": "Radio und echter Multiplayer-Sprechfunk für Euro Truck Simulator 2 – mit Spiel-Abgleich und sichtbaren Blinkern und Leuchten.",
+      "neu": [
+        "Eigener Funk-Server und Installer"
+      ],
+      "tags": [
+        "ETS2",
+        "Funk",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxyguard",
+      "name": "GalaxyGuard",
+      "bereich": "werkzeuge",
+      "status": "in-arbeit",
+      "kurz": "Lokales Sicherheitswerkzeug: prüft den PC, wacht live über verdächtige Vorgänge und zeigt alles übersichtlich in elf Bereichen.",
+      "neu": [
+        "Hunderte automatische Tests",
+        "Als Nächstes: Alarme, Netzsperre und neue Erkenner verdrahten"
+      ],
+      "tags": [
+        "Sicherheit",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxysort",
+      "name": "GalaxySort",
+      "bereich": "werkzeuge",
+      "status": "in-arbeit",
+      "kurz": "Räumt Ordner nach Inhalt auf und findet Doppel – auch ähnliche Bilder –, mit KI-Erkennung, die ganz lokal läuft.",
+      "neu": [
+        "Eigene Oberfläche",
+        "Als Nächstes: Installer"
+      ],
+      "tags": [
+        "Aufräumen",
+        "KI",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxydriverclean",
+      "name": "GalaxyDriverClean",
+      "bereich": "werkzeuge",
+      "status": "probe",
+      "kurz": "Entfernt alte Grafiktreiber sicher: erst Bestandsaufnahme und Sicherung, dann Entfernen und Nachkontrolle.",
+      "neu": [
+        "Fünf Schritte mit Sicherung vor jedem Eingriff"
+      ],
+      "tags": [
+        "Treiber",
+        "Windows"
+      ]
+    },
+    {
+      "id": "restlos",
+      "name": "RESTLOS",
+      "bereich": "werkzeuge",
+      "status": "fertig",
+      "kurz": "Deinstalliert Programme restlos – mit Absicherung: Registry-Sicherung, Quarantäne statt Löschen und Wiederherstellung.",
+      "neu": [],
+      "tags": [
+        "Deinstaller",
+        "Windows"
+      ]
+    },
+    {
+      "id": "datenverkehr-ampel",
+      "name": "Datenverkehr-Ampel",
+      "bereich": "werkzeuge",
+      "status": "fertig",
+      "kurz": "Zeigt den Netzwerkverkehr als Ampel mit Fahrzeugen – wohin die Daten fahren, mit Weltkarte und Live-Symbol.",
+      "neu": [],
+      "tags": [
+        "Netzwerk",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxyconvert",
+      "name": "GalaxyConvert",
+      "bereich": "werkzeuge",
+      "status": "fertig",
+      "kurz": "Medien-Konverter für Audio und Video, mit Anbindung an yt-dlp.",
+      "neu": [],
+      "tags": [
+        "Medien",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxyswitch",
+      "name": "GalaxySwitch",
+      "bereich": "werkzeuge",
+      "status": "fertig",
+      "kurz": "Schaltzentrale für Programme mit Hebel-Oberfläche.",
+      "neu": [],
+      "tags": [
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxy-clock",
+      "name": "Galaxy Clock",
+      "bereich": "werkzeuge",
+      "status": "fertig",
+      "kurz": "Rahmenlose Desktop-Uhr mit Timer, immer im Vordergrund.",
+      "neu": [],
+      "tags": [
+        "Uhr",
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxy-shutdown",
+      "name": "Galaxy Shutdown",
+      "bereich": "werkzeuge",
+      "status": "fertig",
+      "kurz": "Fährt den PC zeitgesteuert herunter.",
+      "neu": [],
+      "tags": [
+        "Windows"
+      ]
+    },
+    {
+      "id": "galaxy-drive",
+      "name": "Galaxy Drive",
+      "bereich": "gross",
+      "status": "in-arbeit",
+      "kurz": "Navigations-App für Android mit eigener Sprachbegleitung „Aaron“ – Karte zuerst, 2D, 3D und Satellit, Fuhrpark und Warnungen, ganz ohne bezahlte Kartendienste.",
+      "neu": [
+        "Fahrtbericht, Rückfahrt und gespeicherte Orte",
+        "Verkehrslage in Farben",
+        "Als Nächstes: Probefahrten"
+      ],
+      "tags": [
+        "Android",
+        "Navigation"
+      ]
+    },
+    {
+      "id": "nard-os",
+      "name": "Nard.OS",
+      "bereich": "gross",
+      "status": "planung",
+      "kurz": "Ein eigenes Betriebssystem von Grund auf: Furry-Design, Gaming-Tuning, Sicherheitskern, Handy-Fernsteuerung und lokale KI. Fremde Programme und Spiele laufen in eigenen Kapseln.",
+      "neu": [
+        "Spezifikation steht",
+        "Machbarkeitsprobe gebaut und ausgewertet"
+      ],
+      "tags": [
+        "Betriebssystem",
+        "Eigener Kern"
+      ]
+    },
+    {
+      "id": "galaxyview",
+      "name": "GalaxyView",
+      "bereich": "gross",
+      "status": "fertig",
+      "kurz": "Persönliche Finanz-App für Handy und PC im Galaxie-Design. Die Geräte gleichen sich ohne eigenen Server ab, Ende-zu-Ende verschlüsselt – jedes Gerät ist seine eigene Zentrale.",
+      "neu": [
+        "Neuer, stärkerer Signaturschlüssel ohne Neuinstallation",
+        "Spar-Tipps ausblenden, Benachrichtigungen am PC",
+        "Acht Sprachen"
+      ],
+      "tags": [
+        "Android",
+        "Windows",
+        "Finanzen"
+      ]
+    }
+  ]
+}
