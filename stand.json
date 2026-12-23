@@ -1,12 +1,12 @@
 {
-  "standVom": "2026-12-22T18:59:48.681Z",
+  "standVom": "2026-12-23T17:00:03.613Z",
   "apps": [
     {
       "id": "galaxyrise",
       "name": "GalaxyRise",
       "status": "in-arbeit",
       "letzte": "2026-11-29T19:05:43.000Z",
-      "anzahl30": 34,
+      "anzahl30": 27,
       "version": null
     },
     {
@@ -77,8 +77,8 @@
       "id": "galaxyforge",
       "name": "GalaxyForge",
       "status": "in-arbeit",
-      "letzte": "2026-12-22T17:59:31.000Z",
-      "anzahl30": 2,
+      "letzte": "2026-12-23T11:35:40.000Z",
+      "anzahl30": 4,
       "version": null
     },
     {
@@ -132,7 +132,7 @@
     {
       "id": "galaxyconvert",
       "name": "GalaxyConvert",
-      "status": "fertig",
+      "status": "probe",
       "letzte": "2026-08-30T03:43:26.000Z",
       "anzahl30": 0,
       "version": null
@@ -182,7 +182,7 @@
       "name": "GalaxyView",
       "status": "fertig",
       "letzte": "2026-12-19T18:47:46.000Z",
-      "anzahl30": 46,
+      "anzahl30": 43,
       "version": "2.2.0-alpha"
     },
     {

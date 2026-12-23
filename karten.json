@@ -77,11 +77,12 @@
       "name": "GalaxyMix",
       "bereich": "musik",
       "status": "fertig",
-      "kurz": "DJ-Mischprogramm mit Stem-Trennung, automatischem Mix, gesprochenen Ansagen und Musikwünschen aus dem Twitch-Chat.",
+      "kurz": "DJ-Mischprogramm mit Stem-Trennung, automatischem Mix und Musikwünschen aus dem Twitch-Chat.",
       "neu": [
-        "Übergänge mit echter Überlappung",
-        "Einstellungs-Profile",
-        "Chat-Wünsche mit Sicherheits-Wächter"
+        "Neu in Rust gebaut (2.1)",
+        "Set-Agent nach Länge und Wunsch, Live-Pult im Browser und als OBS-Quelle",
+        "Songwünsche über Chat, Kanalpunkte und Wunschseite",
+        "Drei Sternwertungen und klarere Oberfläche"
       ],
       "tags": [
         "DJ",
@@ -173,9 +174,9 @@
       "status": "in-arbeit",
       "kurz": "Baut VRChat-Avatare: versteht einen Ordner voller Avatar-Teile, setzt alles passend zusammen, prüft Leistung und Größe und lädt hoch.",
       "neu": [
-        "Kleidung folgt automatisch den Körperformen",
-        "Leistungsrang und Anteil jedes Teils schon vor dem Upload",
-        "Ein Konto für alle Projekte, Hilfe zu jedem Knopf"
+        "Komplett neu in Rust: eine einzige kleine Programmdatei",
+        "Sets aus drei Ordnern vorbereiten: Das Programm weiß, wo was hingehört",
+        "Fehler aus Unity erscheinen schon während des Bauens, mit Erklärung"
       ],
       "tags": [
         "VRChat",
@@ -271,9 +272,11 @@
       "id": "galaxyconvert",
       "name": "GalaxyConvert",
       "bereich": "werkzeuge",
-      "status": "fertig",
+      "status": "probe",
       "kurz": "Medien-Konverter für Audio und Video, mit Anbindung an yt-dlp.",
-      "neu": [],
+      "neu": [
+        "Neu in Rust gebaut, jetzt auch als Handy-App – in Erprobung"
+      ],
       "tags": [
         "Medien",
         "Windows"
