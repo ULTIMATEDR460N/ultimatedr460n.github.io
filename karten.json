@@ -79,6 +79,11 @@
       "status": "fertig",
       "kurz": "DJ-Mischprogramm mit Stem-Trennung, automatischem Mix und Musikwünschen aus dem Twitch-Chat.",
       "neu": [
+        "Stabilizer, ausführliche Pult-Anleitung mit Nummern, besseres Cover-Studio (2.4)",
+        "Online-Suche mit Ziehen auf die Decks, Reiter ein- und ausblendbar",
+        "Fortschrittsbalken mit geschätzter Restzeit in der Kopfleiste",
+        "Titel per Wischen auf die Decks legen, Anzeige für den nächsten Titel",
+        "Größere, quadratische Pads am Pult",
         "Neu in Rust gebaut (2.1)",
         "Set-Agent nach Länge und Wunsch, Live-Pult im Browser und als OBS-Quelle",
         "Songwünsche über Chat, Kanalpunkte und Wunschseite",
@@ -219,10 +224,11 @@
       "name": "GalaxySort",
       "bereich": "werkzeuge",
       "status": "in-arbeit",
-      "kurz": "Räumt Ordner nach Inhalt auf und findet Doppel – auch ähnliche Bilder –, mit KI-Erkennung, die ganz lokal läuft.",
+      "kurz": "Räumt Ordner nach Inhalt auf und findet exakt gleiche Doppel, mit KI-Erkennung, die ganz lokal läuft.",
       "neu": [
-        "Eigene Oberfläche",
-        "Als Nächstes: Installer"
+        "Doppelt ist nur, was Byte für Byte gleich ist",
+        "Fortschritt mit geschätzter Restzeit",
+        "Fertiger Installer"
       ],
       "tags": [
         "Aufräumen",
