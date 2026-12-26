@@ -1,5 +1,5 @@
 {
-  "standVom": "2026-12-24T17:00:03.011Z",
+  "standVom": "2026-12-26T17:00:03.235Z",
   "apps": [
     {
       "id": "galaxyrise",
@@ -125,9 +125,9 @@
       "id": "datenverkehr-ampel",
       "name": "Datenverkehr-Ampel",
       "status": "fertig",
-      "letzte": "2026-08-30T03:43:26.000Z",
-      "anzahl30": 0,
-      "version": "1.0.0"
+      "letzte": "2026-12-26T14:22:56.000Z",
+      "anzahl30": 2,
+      "version": "1.2.0"
     },
     {
       "id": "galaxyconvert",
@@ -149,17 +149,17 @@
       "id": "galaxy-clock",
       "name": "Galaxy Clock",
       "status": "fertig",
-      "letzte": "2026-08-30T03:43:26.000Z",
-      "anzahl30": 0,
-      "version": "1.0.0"
+      "letzte": "2026-12-26T14:57:52.000Z",
+      "anzahl30": 1,
+      "version": null
     },
     {
       "id": "galaxy-shutdown",
       "name": "Galaxy Shutdown",
       "status": "fertig",
-      "letzte": "2026-08-30T03:43:26.000Z",
-      "anzahl30": 0,
-      "version": "1.0.0"
+      "letzte": "2026-12-26T14:57:52.000Z",
+      "anzahl30": 1,
+      "version": null
     },
     {
       "id": "galaxy-drive",
