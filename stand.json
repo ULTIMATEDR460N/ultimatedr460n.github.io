@@ -1,5 +1,5 @@
 {
-  "standVom": "2026-12-26T17:00:03.235Z",
+  "standVom": "2026-12-27T17:00:02.913Z",
   "apps": [
     {
       "id": "galaxyrise",
@@ -13,8 +13,8 @@
       "id": "twitchtokengenerator",
       "name": "TwitchTokenGenerator",
       "status": "fertig",
-      "letzte": "2026-09-07T21:06:16.000Z",
-      "anzahl30": 0,
+      "letzte": "2026-12-27T06:14:09.000Z",
+      "anzahl30": 1,
       "version": null
     },
     {
@@ -77,8 +77,8 @@
       "id": "galaxyforge",
       "name": "GalaxyForge",
       "status": "in-arbeit",
-      "letzte": "2026-12-23T11:35:40.000Z",
-      "anzahl30": 4,
+      "letzte": "2026-12-27T10:22:10.000Z",
+      "anzahl30": 8,
       "version": null
     },
     {
@@ -93,8 +93,8 @@
       "id": "galaxyguard",
       "name": "GalaxyGuard",
       "status": "in-arbeit",
-      "letzte": "2026-10-01T17:53:12.000Z",
-      "anzahl30": 0,
+      "letzte": "2026-12-27T04:44:43.000Z",
+      "anzahl30": 8,
       "version": null
     },
     {
@@ -125,16 +125,16 @@
       "id": "datenverkehr-ampel",
       "name": "Datenverkehr-Ampel",
       "status": "fertig",
-      "letzte": "2026-12-26T14:22:56.000Z",
-      "anzahl30": 2,
+      "letzte": "2026-12-27T06:13:59.000Z",
+      "anzahl30": 3,
       "version": "1.2.0"
     },
     {
       "id": "galaxyconvert",
       "name": "GalaxyConvert",
       "status": "probe",
-      "letzte": "2026-08-30T03:43:26.000Z",
-      "anzahl30": 0,
+      "letzte": "2026-12-27T06:14:09.000Z",
+      "anzahl30": 1,
       "version": null
     },
     {
